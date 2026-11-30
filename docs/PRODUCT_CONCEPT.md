@@ -10,12 +10,14 @@ Studierende brauchen Reservierungsmöglichkeiten, um gemeinsam und in Ruhe an Pr
 - Studierende können sich als Nutzergruppe oder mit ihrem Namen identifizieren.
 - Das gewünschte Ergebnis ist die gemeinsame, ruhige Reservierung eines passenden Raums.
 - Reservierungen können bis zum geplanten Ende angezeigt und vor Beginn abgesagt werden.
+- Der Klickdummy nutzt veröffentlichte HTW-Raumangaben. Verfügbarkeit und Reservierungen sind ausschließlich simuliert und keine echte Buchung.
+- Öffentliche HTW-Seiten nennen nicht für alle Räume Ausstattung und Kapazität. Fehlende Angaben werden nicht ergänzt oder als Fakten ausgegeben.
 
 ## Fachliches Domainmodell
 
 | Domainobjekt | Definition | Attribute | Zustände | Fachliche Aktionen | Beziehungen |
 |---|---|---|---|---|---|
-| Raum | Buchbarer Projekt- oder Arbeitsraum | Name, Gebäude, Kapazität, Ausstattung, Ruhezone | verfügbar, reserviert | suchen, anzeigen | besitzt Zeitfenster |
+| Raum | Arbeits-, Lern- oder Veranstaltungsraum an einem HTW-Standort | Name, Standort, Gebäude, optionale Kapazität, veröffentlichte Ausstattung | verfügbar, reserviert | suchen, anzeigen | besitzt Zeitfenster |
 | Reservierung | Gebuchte Nutzung eines Raums | Raum, Gruppe, Datum, Start, Ende | angefragt, bestätigt, abgesagt, beendet | erstellen, anzeigen, absagen | gehört zu Raum und Nutzergruppe |
 | Nutzergruppe | Studierende, die einen Raum gemeinsam nutzen | Name, Mitgliederhinweis | aktiv | identifizieren | besitzt Reservierungen |
 | Zeitfenster | Zeitabschnitt für eine mögliche Nutzung | Datum, Start, Ende | frei, belegt | prüfen | gehört zu Raum |
@@ -110,6 +112,27 @@ Studierende brauchen Reservierungsmöglichkeiten, um gemeinsam und in Ruhe an Pr
 - **Informationen:** Raum, Datum, Uhrzeit, Status.
 - **Rückmeldungen:** Absage wird bestätigt und der Raumstatus wird wieder verfügbar.
 
+## Raumkatalog und Filter
+
+Der Prototyp enthält eine Auswahl öffentlich beschriebener HTW-Räume und den IDiA Co-Working Space. Ergänzend gibt es fiktive, deutlich als „Demo“ markierte Räume im Campus Wilhelminenhof, damit sich die Filter und Gebäudestruktur ausprobieren lassen. Filterbar sind beide HTW-Standorte, die zu den Treffern passenden Gebäude sowie Computerraum, Lernraum, Beamer, Whiteboard und Audimax. Mehrere Eigenschaften werden gemeinsam angewendet.
+
+Das visuelle Branding verwendet das offizielle HTW-Logo aus der lokalen Icon-Schriftdatei `prototype/assets/htwicons.woff` und die HTW-Markenfarbe Grün (`#76b900`); die dunklere Variante (`#5e8c00`) wird für Kontrastzustände genutzt.
+
+Öffentlich belegte Beispiele:
+
+- **Campus Wilhelminenhof:** IDiA Co-Working Space (Haus C), Hörsäle G 001 und G 002, Veranstaltungsräume G 007, G 008 und H 001.
+- **Campus Treskowallee:** Große Aula A 238 und Audimax im Gebäude D.
+
+Die fiktiven Räume in Wilhelminenhof beginnen bei **A001, B001, C001, D001, E001 und F001**; zusätzlich veranschaulicht **C123** das Schema „Gebäude C, Etage 1, Raum 23“. Gebäude G und H enthalten bereits die öffentlich belegten Räume G 001 und H 001. Demo-Räume, Eigenschaften und Kapazitäten sind erfunden und keine offiziellen HTW-Angaben. Der Computerraum-Filter findet daher Demo-Einträge, aber keine öffentlich verifizierten Computerraumdaten. Die Kapazitäten und Ausstattungsangaben der offiziellen Veranstaltungsräume stammen aus den jeweiligen HTW-Seiten. Beim IDiA Co-Working Space ist keine Raumkapazität angegeben.
+
+Quellen:
+
+- [Campus Wilhelminenhof: Standort, Lageplan und Gebäude](https://www.htw-berlin.de/campus/campus-wilhelminenhof)
+- [Campus Treskowallee: Standort und Lageplan](https://www.htw-berlin.de/campus/campus-treskowallee)
+- [Veranstaltungsräume Wilhelminenhof](https://www.htw-berlin.de/campus/veranstaltungssupport/veranstaltungsraeume-wilhelminenhof)
+- [Veranstaltungsräume Treskowallee](https://www.htw-berlin.de/campus/veranstaltungssupport/veranstaltungsraeume-treskowallee)
+- [IDiA Co-Working Space: Lage und Nutzung](https://entrepreneurship.htw-berlin.de/stipendien-unterstuetzung/idia-spaces-1/co-working-space)
+
 ## Nächster freigegebener Schritt
 
-Nach Freigabe des Screen-Konzepts wird in einem eigenen `prototype/`-Ordner ein HTML/CSS/JavaScript-Prototyp umgesetzt. GitHub Pages bleibt ausdrücklich ausgenommen, bis eine separate Freigabe erfolgt.
+GitHub Pages bleibt ausdrücklich ausgenommen, bis eine separate Freigabe erfolgt.

@@ -3,13 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CampusRaum</title>
+  <meta name="description" content="Finde passende Lern- und Arbeitsräume an den HTW-Berlin-Standorten.">
+  <title>CampusRaum · HTW Berlin</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="app-header">
-    <button class="brand" type="button" data-view="search" aria-label="Zur Raumsuche">
-      CampusRaum
+    <button class="brand" type="button" data-view="search" aria-label="CampusRaum – zur Raumsuche">
+      <span class="official-logo" aria-hidden="true"></span>
+      <span class="brand-divider" aria-hidden="true"></span>
+      <span class="brand-product">CampusRaum<small>RAUMFINDER</small></span>
     </button>
     <nav aria-label="Hauptnavigation">
       <button type="button" data-view="search">Raum finden</button>
@@ -20,35 +23,92 @@
   <main id="app"></main>
 
   <template id="search-template">
-    <section class="page">
-      <div class="page-heading">
-        <p class="eyebrow">Gemeinsam arbeiten</p>
-        <h1>Ruhigen Raum finden</h1>
-        <p>Wähle ein Zeitfenster und finde einen passenden Raum.</p>
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">Dein Campus. Dein Raum.</p>
+          <h1>Zusammen kommt<br>ihr weiter.</h1>
+          <p>Finde einen passenden Lern- oder Projektraum an der HTW Berlin.</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-sun"></div>
+          <div class="art-building art-building-back"></div>
+          <div class="art-building art-building-front"><span>HTW</span></div>
+          <div class="art-river"></div>
+        </div>
       </div>
+      <div class="hero-caption">Zwei Standorte · viele Möglichkeiten</div>
+    </section>
 
-      <form id="search-form" class="filter-card">
-        <div class="field">
-          <label for="date">Datum</label>
-          <input id="date" name="date" type="date" required>
+    <section class="page">
+      <form id="search-form" class="search-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Raumsuche</p>
+            <h2>Was brauchst du?</h2>
+          </div>
+          <button class="text-button" type="reset" id="reset-filters">Filter zurücksetzen</button>
         </div>
-        <div class="field">
-          <label for="start">Von</label>
-          <input id="start" name="start" type="time" min="08:00" max="20:00" required>
+
+        <div class="filter-grid">
+          <div class="field">
+            <label for="date">Datum</label>
+            <input id="date" name="date" type="date" required>
+          </div>
+          <div class="field">
+            <label for="start">Beginn</label>
+            <input id="start" name="start" type="time" min="06:30" max="22:00" required>
+          </div>
+          <div class="field">
+            <label for="end">Ende</label>
+            <input id="end" name="end" type="time" min="06:30" max="22:00" required>
+          </div>
+          <div class="field">
+            <label for="capacity">Personen</label>
+            <input id="capacity" name="capacity" type="number" min="1" max="700" value="1">
+          </div>
+          <div class="field">
+            <label for="location">HTW-Standort</label>
+            <select id="location" name="location">
+              <option value="">Alle Standorte</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="building">Gebäude</label>
+            <select id="building" name="building">
+              <option value="">Alle Gebäude</option>
+            </select>
+          </div>
         </div>
-        <div class="field">
-          <label for="end">Bis</label>
-          <input id="end" name="end" type="time" min="08:00" max="20:00" required>
+
+        <fieldset class="feature-fieldset">
+          <legend>Raumeigenschaften <span>Mehrere auswählbar</span></legend>
+          <div id="feature-options" class="feature-options"></div>
+        </fieldset>
+
+        <div class="panel-footer">
+          <p>Mehrere Eigenschaften werden gemeinsam gefiltert.</p>
+          <button class="primary search-button" type="submit">
+            <span aria-hidden="true">⌕</span> Räume anzeigen
+          </button>
         </div>
-        <div class="field">
-          <label for="capacity">Mindestens Plätze</label>
-          <input id="capacity" name="capacity" type="number" min="1" max="12" value="1">
-        </div>
-        <button class="primary" type="submit">Verfügbare Räume anzeigen</button>
       </form>
 
+      <div class="results-heading">
+        <div>
+          <p class="eyebrow">HTW Berlin</p>
+          <h2>Räume entdecken</h2>
+        </div>
+        <span id="results-count" class="results-count"></span>
+      </div>
       <div id="search-feedback" class="feedback" aria-live="polite"></div>
       <div id="room-list" class="room-grid"></div>
+      <p class="data-notice">
+        <strong>Prototyp-Hinweis:</strong> Offizielle Raumdetails sind mit einer HTW-Quelle verlinkt.
+        Als „Demo“ markierte Räume samt Ausstattung und Kapazität sind frei erfunden. Verfügbarkeit
+        und Reservierungen sind immer nur simuliert. Logo und Markenfarbe orientieren sich am
+        <a href="https://www.htw-berlin.de/" target="_blank" rel="noopener noreferrer">offiziellen HTW-Webauftritt</a>.
+      </p>
     </section>
   </template>
 
